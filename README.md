@@ -118,6 +118,9 @@ chat_system/
 ├─ docs/architecture.md        详细设计说明
 ├─ docs/application_pages.md   页面、路由和原型说明（俄语）
 ├─ docs/application_pages.docx 同一说明的 Word 版本
+├─ docs/application_models.md  模型、字段、关系和限制说明（俄语）
+├─ docs/application_models.docx 同一说明的 Word 版本
+├─ docs/er_diagram_models.png  模型的 ER 图
 ├─ docs/predmetnaya_oblast.docx 课程报告章节《Предметная область》（俄语）
 ├─ requirements.txt
 ├─ run.bat                     Windows 快速启动脚本
