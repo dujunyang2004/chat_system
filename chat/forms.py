@@ -1,3 +1,5 @@
+"""Формы регистрации и входа пользователей."""
+
 import re
 
 from django import forms
@@ -9,12 +11,12 @@ from .i18n import BILINGUAL
 
 
 def _t(lang: str) -> dict:
-    """Labels are always shown in Chinese and Russian together."""
+    """Возвращает словарь двуязычных подписей."""
     return BILINGUAL
 
 
 class LoginForm(AuthenticationForm):
-    """AuthenticationForm with labels and errors in the selected language."""
+    """Форма входа с двуязычными подписями и сообщениями об ошибках."""
 
     def __init__(self, request=None, *args, lang="zh", **kwargs):
         self.lang = lang
@@ -43,6 +45,8 @@ class LoginForm(AuthenticationForm):
 
 
 class RegisterForm(forms.Form):
+    """Форма регистрации с проверкой имени пользователя и пароля."""
+
     username = forms.CharField()
     password1 = forms.CharField(widget=forms.PasswordInput)
     password2 = forms.CharField(widget=forms.PasswordInput)
@@ -82,6 +86,7 @@ class RegisterForm(forms.Form):
         self.fields["password2"].error_messages["required"] = labels["password2_required"]
 
     def clean_username(self):
+        """Проверяет формат имени пользователя и его уникальность."""
         labels = _t(self.lang)
         username = (self.cleaned_data.get("username") or "").strip()
         if not username:
@@ -98,6 +103,7 @@ class RegisterForm(forms.Form):
         return username
 
     def clean_password1(self):
+        """Проверяет минимальную длину и состав пароля."""
         labels = _t(self.lang)
         password = self.cleaned_data.get("password1") or ""
         if not password:
@@ -109,6 +115,7 @@ class RegisterForm(forms.Form):
         return password
 
     def clean(self):
+        """Проверяет совпадение двух введённых паролей."""
         cleaned_data = super().clean()
         password1 = cleaned_data.get("password1")
         password2 = cleaned_data.get("password2")
@@ -117,6 +124,7 @@ class RegisterForm(forms.Form):
         return cleaned_data
 
     def save(self):
+        """Создаёт пользователя с хешированным паролем."""
         User = get_user_model()
         return User.objects.create_user(
             username=self.cleaned_data["username"],

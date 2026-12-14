@@ -124,6 +124,9 @@ chat_system/
 ├─ docs/application_templates.md 模板、继承关系和上下文说明（俄语）
 ├─ docs/application_templates.docx 同一说明的 Word 版本
 ├─ docs/templates_structure.png 模板继承图
+├─ docs/application_users.md   用户、角色、认证和权限说明（俄语）
+├─ docs/application_users.docx 同一说明的 Word 版本
+├─ docs/users_roles.png        用户角色和权限图
 ├─ docs/predmetnaya_oblast.docx 课程报告章节《Предметная область》（俄语）
 ├─ requirements.txt
 ├─ run.bat                     Windows 快速启动脚本
