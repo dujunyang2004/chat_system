@@ -127,6 +127,9 @@ chat_system/
 ├─ docs/application_users.md   用户、角色、认证和权限说明（俄语）
 ├─ docs/application_users.docx 同一说明的 Word 版本
 ├─ docs/users_roles.png        用户角色和权限图
+├─ docs/use_case_diagram.png   用例图
+├─ docs/architecture_scheme.png 应用架构图
+├─ docs/chat_system_presentation.pptx 项目答辩 PPT（15 页，俄语）
 ├─ docs/predmetnaya_oblast.docx 课程报告章节《Предметная область》（俄语）
 ├─ requirements.txt
 ├─ run.bat                     Windows 快速启动脚本
