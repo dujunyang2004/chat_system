@@ -121,6 +121,9 @@ chat_system/
 ├─ docs/application_models.md  模型、字段、关系和限制说明（俄语）
 ├─ docs/application_models.docx 同一说明的 Word 版本
 ├─ docs/er_diagram_models.png  模型的 ER 图
+├─ docs/application_templates.md 模板、继承关系和上下文说明（俄语）
+├─ docs/application_templates.docx 同一说明的 Word 版本
+├─ docs/templates_structure.png 模板继承图
 ├─ docs/predmetnaya_oblast.docx 课程报告章节《Предметная область》（俄语）
 ├─ requirements.txt
 ├─ run.bat                     Windows 快速启动脚本
