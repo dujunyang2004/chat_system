@@ -1,0 +1,76 @@
+{% extends "chat/base.html" %}
+
+{% block title %}{{ t.register }} · {{ t.brand }}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <header class="auth-topbar">
+        <a class="brand" href="{% url 'chat:login' %}">
+            <span class="brand-mark">💬</span>
+            <span>{{ t.brand }}</span>
+        </a>
+    </header>
+
+    <main class="auth-card">
+        <section class="auth-hero">
+            <div class="auth-hero-mark">💬</div>
+            <h1>{{ t.brand }}</h1>
+            <p>{{ t.tagline }}</p>
+            <ul class="feature-list">
+                <li>{{ t.feature_realtime }}</li>
+                <li>{{ t.feature_history }}</li>
+                <li>{{ t.feature_rooms }}</li>
+                <li>{{ t.feature_presence }}</li>
+            </ul>
+        </section>
+
+        <section class="auth-form-panel">
+            <h2>{{ t.register_title }}</h2>
+            <p class="auth-subtitle">{{ t.register_subtitle }}</p>
+
+            {% if form.non_field_errors %}
+                <div class="form-error" role="alert">
+                    {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'chat:register' %}" class="auth-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="form-field">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="field-error">{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <div class="field-error">{{ form.password1.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <div class="field-error">{{ form.password2.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">{{ t.submit_register }}</button>
+            </form>
+
+            <p class="auth-switch">
+                {{ t.have_account }}
+                <a href="{% url 'chat:login' %}?next={{ next|urlencode }}">{{ t.go_login }}</a>
+            </p>
+        </section>
+    </main>
+</div>
+{% endblock %}

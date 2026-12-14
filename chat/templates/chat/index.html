@@ -1,0 +1,137 @@
+{% extends "chat/base.html" %}
+{% load static %}
+
+{% block title %}{{ t.brand }}{% endblock %}
+{% block body_class %}chat-page{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button type="button" class="icon-btn sidebar-toggle" id="sidebar-toggle"
+                    aria-label="{{ t.menu }}" aria-controls="sidebar" aria-expanded="false">☰</button>
+            <a class="brand" href="{% url 'chat:index' %}">
+                <span class="brand-mark">💬</span>
+                <span>{{ t.brand }}</span>
+            </a>
+        </div>
+        <div class="topbar-right">
+            <div class="user-chip" title="{{ t.account }}">
+                <span class="avatar avatar-sm">{{ request.user.username|slice:":1"|upper }}</span>
+                <span class="user-chip-name">{{ request.user.username }}</span>
+            </div>
+            <form method="post" action="{% url 'chat:logout' %}" class="logout-form" id="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-ghost">{{ t.logout }}</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-head">
+                <div>
+                    <h2 class="sidebar-title">{{ t.rooms }}</h2>
+                    <p class="sidebar-caption">{{ t.tagline }}</p>
+                </div>
+            </div>
+            <div class="sidebar-actions">
+                <button type="button" class="btn btn-primary" id="new-room-btn">＋ {{ t.new_room }}</button>
+                <button type="button" class="btn btn-secondary" id="new-direct-btn">＋ {{ t.new_direct }}</button>
+            </div>
+            <nav class="room-list" id="room-list" aria-label="{{ t.rooms }}"></nav>
+            <div class="sidebar-footer">
+                <span class="connection-dot" id="connection-dot"></span>
+                <span id="connection-label">{{ t.connection_reconnecting }}</span>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+        <main class="chat-area">
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">💬</div>
+                <h2>{{ t.select_room }}</h2>
+                <p>{{ t.select_room_hint }}</p>
+            </div>
+
+            <section class="chat-view" id="chat-view" hidden>
+                <header class="chat-header">
+                    <div class="chat-header-avatar" id="chat-header-avatar"></div>
+                    <div class="chat-header-text">
+                        <h1 id="chat-title"></h1>
+                        <p id="chat-subtitle"></p>
+                    </div>
+                </header>
+
+                <div class="messages-scroll" id="messages-scroll">
+                    <button type="button" class="load-older" id="load-older" hidden>{{ t.load_older }}</button>
+                    <div class="message-list" id="message-list"></div>
+                    <div class="no-messages" id="no-messages" hidden>{{ t.no_messages }}</div>
+                </div>
+
+                <div class="typing-indicator" id="typing-indicator" hidden></div>
+
+                <form class="composer" id="composer">
+                    <label class="sr-only" for="message-input">{{ t.send_placeholder }}</label>
+                    <textarea id="message-input" rows="1" maxlength="2000"
+                              placeholder="{{ t.send_placeholder }}" autocomplete="off"></textarea>
+                    <button type="submit" class="btn btn-primary send-btn" id="send-button"
+                            title="{{ t.send }}">{{ t.send }}</button>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+
+<dialog class="dialog" id="room-dialog">
+    <form class="dialog-card" id="room-form">
+        <div class="dialog-head">
+            <div>
+                <h2>{{ t.new_room_title }}</h2>
+                <p class="dialog-subtitle">{{ t.group }}</p>
+            </div>
+            <button type="button" class="icon-btn" data-close-dialog="room-dialog"
+                    aria-label="{{ t.close }}">✕</button>
+        </div>
+        <label class="field-label" for="room-name">{{ t.new_room_label }}</label>
+        <input type="text" id="room-name" class="dialog-input" maxlength="80"
+               placeholder="{{ t.room_name_placeholder }}" autocomplete="off" required>
+        <div class="field-error" id="room-error" hidden></div>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-ghost" data-close-dialog="room-dialog">{{ t.cancel }}</button>
+            <button type="submit" class="btn btn-primary">{{ t.create }}</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="dialog" id="direct-dialog">
+    <div class="dialog-card">
+        <div class="dialog-head">
+            <div>
+                <h2>{{ t.new_direct_title }}</h2>
+                <p class="dialog-subtitle">{{ t.new_direct_label }}</p>
+            </div>
+            <button type="button" class="icon-btn" data-close-dialog="direct-dialog"
+                    aria-label="{{ t.close }}">✕</button>
+        </div>
+        <label class="search-field" for="user-search">
+            <span class="sr-only">{{ t.search }}</span>
+            <input type="search" id="user-search" placeholder="{{ t.search_users_placeholder }}"
+                   autocomplete="off">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+        </label>
+        <div class="user-picker" id="user-picker"></div>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-ghost" data-close-dialog="direct-dialog">{{ t.cancel }}</button>
+        </div>
+    </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+{{ js_config|json_script:"chat-config" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'chat/js/chat.js' %}"></script>
+{% endblock %}
